@@ -22,7 +22,7 @@
         <default.package>dev.vality.swag.disputes</default.package>
         <artifact.name>swag-disputes</artifact.name>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <revision>SNAPSHOT</revision>
+        <revision>0.1.0-SNAPSHOT</revision>
         <java.version>25</java.version>
         <maven.compiler.source>${java.version}</maven.compiler.source>
         <maven.compiler.target>${java.version}</maven.compiler.target>
