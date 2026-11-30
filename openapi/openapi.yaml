@@ -71,14 +71,6 @@ paths:
                         type: string
                         description: Тип файла
                         example: application/pdf
-                amount:
-                  description: Сумма платежа в минорных единицах, которая будет оспариваться в диспуте
-                  type: integer
-                  format: int64
-                  minimum: 1
-                reason:
-                  type: string
-                  description: Причина открытия диспута
                 notificationUrl:
                   type: string
                   format: http-url

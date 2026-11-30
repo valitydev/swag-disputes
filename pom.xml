@@ -7,10 +7,10 @@
     <parent>
         <groupId>dev.vality</groupId>
         <artifactId>library-parent-pom</artifactId>
-        <version>2.0.2</version>
+        <version>4.0.0</version>
     </parent>
 
-    <artifactId>swag-disputes</artifactId>
+    <artifactId>${artifact.name}</artifactId>
     <version>${revision}</version>
     <packaging>jar</packaging>
 
@@ -20,100 +20,63 @@
 
     <properties>
         <default.package>dev.vality.swag.disputes</default.package>
+        <artifact.name>swag-disputes</artifact.name>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <revision>SNAPSHOT</revision>
-        <java.version>15</java.version>
+        <revision>0.1.0-SNAPSHOT</revision>
+        <java.version>25</java.version>
         <maven.compiler.source>${java.version}</maven.compiler.source>
         <maven.compiler.target>${java.version}</maven.compiler.target>
-        <slf4j-version>2.0.13</slf4j-version>
-        <junit-version>4.13.2</junit-version>
-        <jackson-version>2.13.1</jackson-version>
-        <spring-version>2.7.10</spring-version>
-        <openapi-generator-version>7.6.0</openapi-generator-version>
+        <spring-boot-version>4.1.0</spring-boot-version>
+        <openapi-generator-version>7.24.0</openapi-generator-version>
+        <swagger-annotations-version>2.2.52</swagger-annotations-version>
+        <jackson-databind-nullable-version>0.2.11</jackson-databind-nullable-version>
     </properties>
+
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-dependencies</artifactId>
+                <version>${spring-boot-version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
 
     <dependencies>
         <!--Spring dependencies -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot</artifactId>
-            <version>${spring-version}</version>
-            <scope>provided</scope>
-        </dependency>
-        <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-autoconfigure</artifactId>
-            <version>${spring-version}</version>
-            <scope>provided</scope>
-        </dependency>
-        <dependency>
-            <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-web</artifactId>
-            <version>${spring-version}</version>
             <scope>provided</scope>
         </dependency>
+        <!-- Bean Validation API support -->
         <dependency>
-            <groupId>org.springframework.data</groupId>
-            <artifactId>spring-data-commons</artifactId>
-            <version>${spring-version}</version>
-            <scope>provided</scope>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-validation</artifactId>
         </dependency>
-        <!--third part      -->
         <dependency>
             <groupId>io.swagger.core.v3</groupId>
             <artifactId>swagger-annotations</artifactId>
-            <version>2.2.22</version>
+            <version>${swagger-annotations-version}</version>
         </dependency>
-        <dependency>
-            <groupId>org.slf4j</groupId>
-            <artifactId>slf4j-log4j12</artifactId>
-            <version>${slf4j-version}</version>
-            <scope>provided</scope>
-        </dependency>
-        <dependency>
-            <groupId>jakarta.annotation</groupId>
-            <artifactId>jakarta.annotation-api</artifactId>
-            <version>3.0.0</version>
-        </dependency>
-        <dependency>
-            <groupId>jakarta.validation</groupId>
-            <artifactId>jakarta.validation-api</artifactId>
-            <version>3.1.0</version>
-        </dependency>
-        <dependency>
-            <groupId>jakarta.servlet</groupId>
-            <artifactId>jakarta.servlet-api</artifactId>
-            <version>6.1.0</version>
-            <scope>provided</scope>
-        </dependency>
-        <dependency>
-            <groupId>com.fasterxml.jackson.datatype</groupId>
-            <artifactId>jackson-datatype-jsr310</artifactId>
-            <version>${jackson-version}</version>
-        </dependency>
+
         <dependency>
             <groupId>org.openapitools</groupId>
             <artifactId>jackson-databind-nullable</artifactId>
-            <version>0.2.2</version>
+            <version>${jackson-databind-nullable-version}</version>
             <scope>provided</scope>
-        </dependency>
-        <dependency>
-            <groupId>com.google.code.findbugs</groupId>
-            <artifactId>jsr305</artifactId>
-            <version>3.0.2</version>
-            <scope>provided</scope>
-        </dependency>
-        <dependency>
-            <groupId>org.junit.jupiter</groupId>
-            <artifactId>junit-jupiter-api</artifactId>
-            <version>5.10.2</version>
-            <scope>test</scope>
         </dependency>
     </dependencies>
 
     <profiles>
         <profile>
             <id>server</id>
+            <properties>
+                <artifact.name>swag-disputes-server</artifact.name>
+            </properties>
             <build>
                 <plugins>
                     <plugin>
@@ -141,7 +104,9 @@
                                         <dateLibrary>java8</dateLibrary>
                                         <delegatePattern>true</delegatePattern>
                                         <useBeanValidation>true</useBeanValidation>
-                                        <useJakartaEe>true</useJakartaEe>
+                                        <useSpringBoot4>true</useSpringBoot4>
+                                        <useJackson3>true</useJackson3>
+                                        <hideGenerationTimestamp>true</hideGenerationTimestamp>
                                     </configOptions>
                                 </configuration>
                             </execution>
@@ -152,6 +117,9 @@
         </profile>
         <profile>
             <id>client</id>
+            <properties>
+                <artifact.name>swag-disputes-client</artifact.name>
+            </properties>
             <build>
                 <plugins>
                     <plugin>
@@ -170,6 +138,9 @@
                                     <configOptions>
                                         <dateLibrary>java8</dateLibrary>
                                         <useJakartaEe>true</useJakartaEe>
+                                        <useSpringBoot4>true</useSpringBoot4>
+                                        <useJackson3>true</useJackson3>
+                                        <hideGenerationTimestamp>true</hideGenerationTimestamp>
                                     </configOptions>
                                     <library>resttemplate</library>
                                     <apiPackage>${default.package}.api</apiPackage>
